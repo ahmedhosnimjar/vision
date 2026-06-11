@@ -1,32 +1,25 @@
 import {
   AcademicCapIcon,
-  ArrowDownTrayIcon,
   BuildingOffice2Icon,
   CalendarIcon,
   FlagIcon,
   MapIcon,
   SparklesIcon,
+  DocumentTextIcon,
 } from '@heroicons/react/24/outline';
 
 import GithubIcon from '../components/Icon/GithubIcon';
 import InstagramIcon from '../components/Icon/InstagramIcon';
 import LinkedInIcon from '../components/Icon/LinkedInIcon';
-import StackOverflowIcon from '../components/Icon/StackOverflowIcon';
 import TwitterIcon from '../components/Icon/TwitterIcon';
-import heroImage from '../images/header-background.webp';
-import porfolioImage1 from '../images/portfolio/portfolio-1.jpg';
-import porfolioImage2 from '../images/portfolio/portfolio-2.jpg';
-import porfolioImage3 from '../images/portfolio/portfolio-3.jpg';
-import porfolioImage4 from '../images/portfolio/portfolio-4.jpg';
-import porfolioImage5 from '../images/portfolio/portfolio-5.jpg';
-import porfolioImage6 from '../images/portfolio/portfolio-6.jpg';
-import porfolioImage7 from '../images/portfolio/portfolio-7.jpg';
-import porfolioImage8 from '../images/portfolio/portfolio-8.jpg';
-import porfolioImage9 from '../images/portfolio/portfolio-9.jpg';
-import porfolioImage10 from '../images/portfolio/portfolio-10.jpg';
-import porfolioImage11 from '../images/portfolio/portfolio-11.jpg';
-import profilepic from '../images/profilepic.jpg';
+
+// Image imports matching your local filenames
+import heroImage from '../images/backg.png.jpg'; 
+import porfolioImage1 from '../images/portfolio/project1.jpg';
+import porfolioImage2 from '../images/portfolio/project2.jpg';
+import profilepic from '../images/selfie.jpg'; 
 import testimonialImage from '../images/testimonial.webp';
+
 import {
   About,
   ContactSection,
@@ -40,56 +33,48 @@ import {
   TimelineItem,
 } from './dataDef';
 
-/**
- * Page meta data
- */
 export const homePageMeta: HomepageMeta = {
-  title: 'React Resume Template',
-  description: "Example site built with Tim Baker's react resume template",
+  title: 'Ahmed Hosni - Portfolio',
+  description: "Personal engineering and systems portfolio built with React",
 };
 
-/**
- * Section definition
- */
 export const SectionId = {
   Hero: 'hero',
   About: 'about',
-  Contact: 'contact',
-  Portfolio: 'portfolio',
   Resume: 'resume',
   Skills: 'skills',
-  Stats: 'stats',
+  Portfolio: 'portfolio',
+  Quiz: 'quiz',
+  Blog: 'blog',
   Testimonials: 'testimonials',
+  Contact: 'contact',
 } as const;
 
 export type SectionId = (typeof SectionId)[keyof typeof SectionId];
 
-/**
- * Hero section
- */
+// ==========================================
+// ENGLISH DATA (DEFAULT)
+// ==========================================
+
 export const heroData: Hero = {
   imageSrc: heroImage,
-  name: `I'm Tim Baker.`,
+  name: `I'm Ahmed Hosni.`,
   description: (
     <>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        I'm a Victoria based <strong className="text-stone-100">Full Stack Software Engineer</strong>, currently working
-        at <strong className="text-stone-100">Instant Domains</strong> helping build a modern, mobile-first, domain
-        registrar and site builder.
+        I am a Tunisian-based Engineering Student specializing in mechanical systems, advanced fluid dynamics, and automotive mechanics. 
       </p>
       <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
-        In my free time time, you can catch me training in <strong className="text-stone-100">Muay Thai</strong>,
-        plucking my <strong className="text-stone-100">banjo</strong>, or exploring beautiful{' '}
-        <strong className="text-stone-100">Vancouver Island</strong>.
+        Currently, I am developing my academic Final Year Project (PFA) optimizing energy recovery systems, focusing on hydrokinetic configurations and fluid performance.
       </p>
     </>
   ),
   actions: [
     {
-      href: '/assets/resume.pdf',
-      text: 'Resume',
+      href: `#${SectionId.Resume}`, 
+      text: 'View CV Online',
       primary: true,
-      Icon: ArrowDownTrayIcon,
+      Icon: DocumentTextIcon,
     },
     {
       href: `#${SectionId.Contact}`,
@@ -99,275 +84,198 @@ export const heroData: Hero = {
   ],
 };
 
-/**
- * About section
- */
 export const aboutData: About = {
   profileImageSrc: profilepic,
-  description: `Use this bio section as your way of describing yourself and saying what you do, what technologies you like
-  to use or feel most comfortable with, describing your personality, or whatever else you feel like throwing
-  in.`,
+  description: `I am an analytical and hands-on engineering student with a deep interest in mechanical systems design, industrial electrical grounding frameworks, and internal combustion engine optimization. I love diving deep into technical problem-solving, structural diagnostics, and fluid dynamics analysis.`,
   aboutItems: [
-    {label: 'Location', text: 'Victoria, BC', Icon: MapIcon},
-    {label: 'Age', text: '29', Icon: CalendarIcon},
-    {label: 'Nationality', text: 'Canadian / Irish', Icon: FlagIcon},
-    {label: 'Interests', text: 'Motorcycles, Muay Thai, Banjos', Icon: SparklesIcon},
-    {label: 'Study', text: 'University of Victoria', Icon: AcademicCapIcon},
-    {label: 'Employment', text: 'Instant Domains, inc.', Icon: BuildingOffice2Icon},
+    {label: 'Location', text: 'Tunisia', Icon: MapIcon},
+    {label: 'Age', text: '23', Icon: CalendarIcon},
+    {label: 'Nationality', text: 'Tunisian', Icon: FlagIcon},
+    {label: 'Interests', text: 'Automotive Design, Fluid Dynamics, Football Analytics', Icon: SparklesIcon},
+    {label: 'Study', text: 'Mechanical / Systems Engineering', Icon: AcademicCapIcon},
+    {label: 'Employment', text: 'Engineering Specialist', Icon: BuildingOffice2Icon},
   ],
 };
 
-/**
- * Skills section
- */
 export const skills: SkillGroup[] = [
   {
     name: 'Spoken languages',
     skills: [
-      {
-        name: 'English',
-        level: 10,
-      },
-      {
-        name: 'French',
-        level: 4,
-      },
-      {
-        name: 'Spanish',
-        level: 3,
-      },
+      {name: 'Arabic', level: 10},
+      {name: 'French', level: 9},
+      {name: 'English', level: 8.5},
+      {name: 'German', level: 4},
+      {name: 'Turkish', level: 4},
+      {name: 'Italian', level: 4},
     ],
   },
   {
-    name: 'Frontend development',
+    name: 'Engineering & Design',
     skills: [
-      {
-        name: 'React',
-        level: 9,
-      },
-      {
-        name: 'Typescript',
-        level: 7,
-      },
-      {
-        name: 'GraphQL',
-        level: 6,
-      },
+      {name: 'SolidWorks', level: 8.5}, 
+      {name: 'Mechanical Diagnostics & Maintenance', level: 8},
+      {name: 'Fluid Dynamics & Hydrokinetics', level: 7.5},
     ],
   },
   {
-    name: 'Backend development',
+    name: 'Systems & Technical',
     skills: [
-      {
-        name: 'Node.js',
-        level: 8,
-      },
-      {
-        name: 'Rust',
-        level: 5,
-      },
-      {
-        name: 'Golang',
-        level: 4,
-      },
-    ],
-  },
-  {
-    name: 'Mobile development',
-    skills: [
-      {
-        name: 'React Native',
-        level: 9,
-      },
-      {
-        name: 'Flutter',
-        level: 4,
-      },
-      {
-        name: 'Swift',
-        level: 3,
-      },
+      {name: 'Electrical Grounding (TT Systems)', level: 8},
+      {name: 'Embedded Systems / Arduino', level: 7},
+      {name: 'Technical Data Analysis', level: 7.5},
     ],
   },
 ];
 
-/**
- * Portfolio section
- */
 export const portfolioItems: PortfolioItem[] = [
   {
-    title: 'Project title 1',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
+    title: 'Hydrokinetic Wake Recovery System',
+    description: 'Optimization and schematic analysis of a wave-based energy recovery system.',
+    url: 'https://github.com/ahmedhosnimjar/vision',
     image: porfolioImage1,
   },
   {
-    title: 'Project title 2',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
+    title: 'Automotive Powertrain Optimization',
+    description: 'Analysis and mechanical diagnostics of diesel internal combustion engines.',
+    url: 'https://github.com/ahmedhosnimjar/vision',
     image: porfolioImage2,
-  },
-  {
-    title: 'Project title 3',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage3,
-  },
-  {
-    title: 'Project title 4',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage4,
-  },
-  {
-    title: 'Project title 5',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage5,
-  },
-  {
-    title: 'Project title 6',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage6,
-  },
-  {
-    title: 'Project title 7',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage7,
-  },
-  {
-    title: 'Project title 8',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage8,
-  },
-  {
-    title: 'Project title 9',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage9,
-  },
-  {
-    title: 'Project title 10',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage10,
-  },
-  {
-    title: 'Project title 11',
-    description: 'Give a short description of your project here.',
-    url: 'https://reactresume.com',
-    image: porfolioImage11,
   },
 ];
 
-/**
- * Resume section -- TODO: Standardize resume contact format or offer MDX
- */
 export const education: TimelineItem[] = [
   {
-    date: 'April 2007',
-    location: 'Clown college',
-    title: 'Masters in Beer tasting',
-    content: <p>Describe your experience at school, what you learned, what useful skills you have acquired etc.</p>,
-  },
-  {
-    date: 'March 2003',
-    location: 'School of Business',
-    title: 'What did you study 101',
-    content: <p>Describe your experience at school, what you learned, what useful skills you have acquired etc.</p>,
+    date: '2023 - Present',
+    location: 'Engineering Institution',
+    title: 'Degree in Mechanical / Systems Engineering',
+    content: (
+      <ul className="list-disc pl-4 space-y-1 text-stone-400">
+        <li>Specialized course tracks in industrial fluid installations, engineering diagnostics, and electrical networks.</li>
+        <li>Advanced applications in SolidWorks design validation and machinery diagnostics.</li>
+      </ul>
+    ),
   },
 ];
 
 export const experience: TimelineItem[] = [
   {
-    date: 'March 2010 - Present',
-    location: 'Awesome Development Company',
-    title: 'Senior UX Engineer',
+    date: 'May 2026 - Present',
+    location: 'Technical Engineering Sector',
+    title: 'Engineering Specialist',
     content: (
-      <p>
-        Describe work, special projects, notable achievements, what technologies you have been working with, and
-        anything else that would be useful for an employer to know.
+      <p className="text-stone-400">
+        Applying technical analysis and operations diagnostics within industrial environments, managing machinery workflows and equipment compliance.
       </p>
     ),
   },
   {
-    date: 'March 2007 - February 2010',
-    location: 'Garage Startup Studio',
-    title: 'Junior bug fixer',
+    date: 'Academic Term 2026',
+    location: 'Academic Division',
+    title: 'Final Year Project (PFA Developer)',
     content: (
-      <p>
-        Describe work, special projects, notable achievements, what technologies you have been working with, and
-        anything else that would be useful for an employer to know.
-      </p>
+      <div className="text-stone-400 space-y-2">
+        <p>
+          Designed and optimized a technical renewable energy project addressing complex non-conformity parameters.
+        </p>
+        <ul className="list-disc pl-4 space-y-1">
+          <li>Constructed precise technical diagrams for hydrokinetic systems involving wake energy configurations.</li>
+          <li>Applied advanced fluid mechanics and component workflows to maximize performance outputs.</li>
+        </ul>
+      </div>
     ),
   },
 ];
 
-/**
- * Testimonial section
- */
 export const testimonial: TestimonialSection = {
   imageSrc: testimonialImage,
   testimonials: [
     {
-      name: 'John Doe',
-      text: 'Use this as an opportunity to promote what it is like to work with you. High value testimonials include ones from current or past co-workers, managers, or from happy clients.',
+      name: 'Academic Department',
+      text: 'Demonstrates a robust capacity for tackling dense, complex engineering documentation and turning theoretical design into localized mechanical applications.',
       image: 'https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/169.jpg',
-    },
-    {
-      name: 'Jane Doe',
-      text: 'Here you should write some nice things that someone has said about you. Encourage them to be specific and include important details (notes about a project you were on together, impressive quality produced, etc).',
-      image: 'https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/14.jpg',
-    },
-    {
-      name: 'Someone else',
-      text: 'Add several of these, and keep them as fresh as possible, but be sure to focus on quality testimonials with strong highlights of your skills/work ethic.',
-      image: 'https://cloudflare-ipfs.com/ipfs/Qmd3W5DuhgHirLHGVixi6V76LhCkZUz6pnFt5AJBiyvHye/avatar/69.jpg',
     },
   ],
 };
-
-/**
- * Contact section
- */
 
 export const contact: ContactSection = {
   headerText: 'Get in touch.',
-  description: 'Here is a good spot for a message to your readers to let them know how best to reach out to you.',
+  description: 'Feel free to reach out for professional inquiries, technical collaborations, or engineering projects.',
   items: [
     {
-      type: ContactType.Email,
-      text: 'reachout@timbaker.me',
-      href: 'mailto:reachout@timbaker.me',
-    },
-    {
       type: ContactType.Location,
-      text: 'Victoria BC, Canada',
-      href: 'https://www.google.ca/maps/place/Victoria,+BC/@48.4262362,-123.376775,14z',
+      text: 'Tunisia',
+      href: 'https://maps.google.com',
     },
     {
-      type: ContactType.Instagram,
-      text: '@tbakerx',
-      href: 'https://www.instagram.com/tbakerx/',
-    },
-    {
-      type: ContactType.Github,
-      text: 'tbakerx',
-      href: 'https://github.com/tbakerx',
+      type: ContactType.Email,
+      text: 'ahmedmjar7@gmail.com',
+      href: 'mailto:ahmedmjar7@gmail.com',
     },
   ],
 };
 
-/**
- * Social items
- */
 export const socialLinks: Social[] = [
-  {label: 'Github', Icon: GithubIcon, href: 'https://github.com/tbakerx'},
-  {label: 'Stack Overflow', Icon: StackOverflowIcon, href: 'https://stackoverflow.com/users/8553186/tim-baker'},
-  {label: 'LinkedIn', Icon: LinkedInIcon, href: 'https://www.linkedin.com/in/timbakerx/'},
-  {label: 'Instagram', Icon: InstagramIcon, href: 'https://www.instagram.com/reactresume/'},
-  {label: 'Twitter', Icon: TwitterIcon, href: 'https://twitter.com/TimBakerx'},
+  {label: 'LinkedIn', Icon: LinkedInIcon, href: 'https://www.linkedin.com/in/your-profile-username'},
+  {label: 'X (Twitter)', Icon: TwitterIcon, href: 'https://x.com/your-username'},
+  {label: 'Instagram', Icon: InstagramIcon, href: 'https://www.instagram.com/your-username'},
+  {label: 'Github', Icon: GithubIcon, href: 'https://github.com/ahmedhosnimjar'},
 ];
+
+// ==========================================
+// TRANSLATION VARIANTS (PLACED SAFELY AT BOTTOM)
+// ==========================================
+
+export const heroDataAr: Hero = {
+  imageSrc: heroImage,
+  name: 'أنا أحمد حسني.',
+  description: (
+    <div dir="rtl" className="text-right flex flex-col gap-y-3 font-sans">
+      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg leading-relaxed">
+        أنا طالب هندسة مقيم في تونس، متخصص في الأنظمة الميكانيكية، الديناميكا المتقدمة للسوائل، وميكانيكا السيارات.
+      </p>
+      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg leading-relaxed">
+        أعمل حالياً على تطوير مشروع التخرج الخاص بي (PFA) لتحسين أنظمة استرجاع الطاقة، مع التركيز على تكوينات الطاقة الحركية المائية وأداء السوائل.
+      </p>
+    </div>
+  ),
+  actions: [
+    {
+      href: `#${SectionId.Resume}`,
+      text: 'عرض السيرة الذاتية',
+      primary: true,
+      Icon: DocumentTextIcon,
+    },
+    {
+      href: `#${SectionId.Contact}`,
+      text: 'اتصل بي',
+      primary: false,
+    },
+  ],
+};
+
+export const heroDataFr: Hero = {
+  imageSrc: heroImage,
+  name: "Je suis Ahmed Hosni.",
+  description: (
+    <>
+      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
+        Je suis un étudiant en ingénierie basé en Tunisie, spécialisé dans les systèmes mécaniques, la dynamique des fluides avancée et la mécanique automobile.
+      </p>
+      <p className="prose-sm text-stone-200 sm:prose-base lg:prose-lg">
+        Actuellement, je développe mon projet de fin d'année (PFA) optimisant les systèmes de récupération d'énergie, en me concentrant sur les configurations hydrocinétiques et la performance des fluides.
+      </p>
+    </>
+  ),
+  actions: [
+    {
+      href: `#${SectionId.Resume}`,
+      text: 'Voir le CV en ligne',
+      primary: true,
+      Icon: DocumentTextIcon,
+    },
+    {
+      href: `#${SectionId.Contact}`,
+      text: 'Contact',
+      primary: false,
+    },
+  ],
+};

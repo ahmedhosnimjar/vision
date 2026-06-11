@@ -11,8 +11,18 @@ export const headerID = 'headerNav';
 
 const Header: FC = memo(() => {
   const [currentSection, setCurrentSection] = useState<SectionId | null>(null);
+  
+  // UPDATED: Added SectionId.Quiz and SectionId.Blog directly into your navigation array
   const navSections = useMemo(
-    () => [SectionId.About, SectionId.Resume, SectionId.Portfolio, SectionId.Testimonials, SectionId.Contact],
+    () => [
+      SectionId.About, 
+      SectionId.Resume, 
+      SectionId.Portfolio, 
+      SectionId.Quiz, 
+      SectionId.Blog, 
+      SectionId.Testimonials, 
+      SectionId.Contact
+    ],
     [],
   );
 
