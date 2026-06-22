@@ -5,7 +5,13 @@ import { SectionId } from '../../data/data';
 
 const QUESTION_TIME_LIMIT = 8; // Strict 8-second boundary limits per question
 
-export default function Quiz() {
+// 1. Added interface to accept the language selection safely
+interface QuizProps {
+  lang?: 'fr' | 'en' | 'ar' | 'de';
+}
+
+// 2. Applied QuizProps directly to the functional component parameters
+export default function Quiz({ lang: _lang }: QuizProps) {
   // Navigation & Field state routing engines
   const [selectedSector, setSelectedSector] = useState<string | null>(null);
   const [gameState, setGameState] = useState<'SECTOR_SELECT' | 'PLAYING' | 'ENDED'>('SECTOR_SELECT');
@@ -22,8 +28,8 @@ export default function Quiz() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [timeLeft, setTimeLeft] = useState(QUESTION_TIME_LIMIT);
 
-  // Active dataset tracking references
-  const activeQuestionsList: QuizQuestion[] = selectedSector ? quizSectors[selectedSector] : [];
+  // Active dataset tracking references (Added fallback array to preserve absolute safety bounds)
+  const activeQuestionsList: QuizQuestion[] = selectedSector ? (quizSectors[selectedSector] || []) : [];
   const currentQuestion: QuizQuestion = activeQuestionsList[currentIndex];
 
   // Pull individual historical high-scores safely out of browser memory storage upon execution
@@ -203,10 +209,9 @@ export default function Quiz() {
                   ✕ Stop Quiz
                 </button>
 
-                {/* FIXED: Perfectly pixel-aligned SVG Countdown Counter */}
+                {/* COUNTDOWN COUNTER */}
                 <div className="relative flex items-center justify-center w-12 h-12 select-none">
                   <svg className="transform -rotate-90 w-full h-full" viewBox="0 0 48 48">
-                    {/* Background Tracking Track */}
                     <circle
                       className="text-gray-700/70"
                       strokeWidth={strokeWidth}
@@ -216,7 +221,6 @@ export default function Quiz() {
                       cx="24"
                       cy="24"
                     />
-                    {/* Active Progress Rim */}
                     <circle
                       className={`${timeLeft <= 2.5 ? 'text-red-500' : 'text-orange-500'} transition-all duration-100 ease-linear`}
                       strokeWidth={strokeWidth}
@@ -230,7 +234,6 @@ export default function Quiz() {
                       cy="24"
                     />
                   </svg>
-                  {/* Central Text Core */}
                   <span className="absolute text-xs font-mono font-bold text-stone-100 tracking-tighter">
                     {Math.ceil(timeLeft)}s
                   </span>

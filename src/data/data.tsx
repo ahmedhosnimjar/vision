@@ -17,7 +17,6 @@ import TwitterIcon from '../components/Icon/TwitterIcon';
 import heroImage from '../images/backg.png.jpg'; 
 import porfolioImage1 from '../images/portfolio/project1.jpg';
 import porfolioImage2 from '../images/portfolio/project2.jpg';
-import profilepic from '../images/selfie.jpg'; 
 import testimonialImage from '../images/testimonial.webp';
 
 import {
@@ -85,7 +84,7 @@ export const heroData: Hero = {
 };
 
 export const aboutData: About = {
-  profileImageSrc: profilepic,
+  profileImageSrc: '/selfie.jpg',
   description: `I am an analytical and hands-on engineering student with a deep interest in mechanical systems design, industrial electrical grounding frameworks, and internal combustion engine optimization. I love diving deep into technical problem-solving, structural diagnostics, and fluid dynamics analysis.`,
   aboutItems: [
     {label: 'Location', text: 'Tunisia', Icon: MapIcon},

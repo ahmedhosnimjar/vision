@@ -23,7 +23,13 @@ const ContactValueMap: Record<ContactType, ContactValue> = {
   [ContactType.Instagram]: {Icon: InstagramIcon, srLabel: 'Instagram'},
 };
 
-const Contact: FC = memo(() => {
+// 1. Declared interface to accept the language localization property safely
+interface ContactProps {
+  lang?: 'fr' | 'en' | 'ar' | 'de';
+}
+
+// 2. Map interface directly to the Functional Component syntax signature
+const Contact: FC<ContactProps> = memo(({lang: _lang}) => {
   const {headerText, description, items} = contact;
   return (
     <Section className="bg-neutral-800" sectionId={SectionId.Contact}>
@@ -67,5 +73,5 @@ const Contact: FC = memo(() => {
   );
 });
 
-Contact.displayName = 'About';
+Contact.displayName = 'Contact';
 export default Contact;

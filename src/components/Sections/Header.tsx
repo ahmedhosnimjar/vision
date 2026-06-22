@@ -9,7 +9,13 @@ import {useNavObserver} from '../../hooks/useNavObserver';
 
 export const headerID = 'headerNav';
 
-const Header: FC = memo(() => {
+// Added interface to support the language switching configuration safely
+interface HeaderProps {
+  lang?: 'fr' | 'en' | 'ar' | 'de';
+}
+
+// Linked HeaderProps interface to the Functional Component declaration
+const Header: FC<HeaderProps> = memo(({lang: _lang}) => {
   const [currentSection, setCurrentSection] = useState<SectionId | null>(null);
   
   // UPDATED: Added SectionId.Quiz and SectionId.Blog directly into your navigation array

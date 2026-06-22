@@ -6,7 +6,13 @@ import ResumeSection from './ResumeSection';
 import {SkillGroup} from './Skills';
 import TimelineItem from './TimelineItem';
 
-const Resume: FC = memo(() => {
+// Added interface to accept the language selection safely
+interface ResumeProps {
+  lang?: 'fr' | 'en' | 'ar' | 'de';
+}
+
+// Attached ResumeProps to the Functional Component and destructured lang
+const Resume: FC<ResumeProps> = memo(({lang: _lang}) => {
   return (
     <Section className="bg-neutral-100" sectionId={SectionId.Resume}>
       <div className="flex flex-col divide-y-2 divide-neutral-300">

@@ -1,15 +1,22 @@
+
 import classNames from 'classnames';
 import {FC, memo, UIEventHandler, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
 import {isApple, isMobile} from '../../config';
 import {SectionId, testimonial} from '../../data/data';
-import {Testimonial} from '../../data/dataDef';
+import {Testimonial as TestimonialType} from '../../data/dataDef';
 import useInterval from '../../hooks/useInterval';
 import useWindow from '../../hooks/useWindow';
 import QuoteIcon from '../Icon/QuoteIcon';
 import Section from '../Layout/Section';
 
-const Testimonials: FC = memo(() => {
+// 1. Added interface to safely handle the lang switcher configuration property
+interface TestimonialsProps {
+  lang?: 'fr' | 'en' | 'ar' | 'de';
+}
+
+// 2. Bound the type definition directly to the Function Component wrapper
+const Testimonials: FC<TestimonialsProps> = memo(({lang: _lang}) => {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [scrollValue, setScrollValue] = useState(0);
   const [parallaxEnabled, setParallaxEnabled] = useState(false);
@@ -113,7 +120,7 @@ const Testimonials: FC = memo(() => {
   );
 });
 
-const Testimonial: FC<{testimonial: Testimonial; isActive: boolean}> = memo(
+const Testimonial: FC<{testimonial: TestimonialType; isActive: boolean}> = memo(
   ({testimonial: {text, name, image}, isActive}) => (
     <div
       className={classNames(
@@ -136,4 +143,5 @@ const Testimonial: FC<{testimonial: Testimonial; isActive: boolean}> = memo(
   ),
 );
 
+Testimonials.displayName = 'Testimonials';
 export default Testimonials;

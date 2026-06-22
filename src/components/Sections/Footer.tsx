@@ -6,7 +6,13 @@ import Socials from '../Socials';
 
 const currentYear = new Date().getFullYear();
 
-const Footer: FC = memo(() => (
+// 1. Added interface to handle the dynamic layout language property safely
+interface FooterProps {
+  lang?: 'fr' | 'en' | 'ar' | 'de';
+}
+
+// 2. Attached FooterProps type parameter to FC and destructured lang
+const Footer: FC<FooterProps> = memo(({lang: _lang}) => (
   <div className="relative bg-neutral-900 px-4 pb-6 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
     <div className="absolute inset-x-0 -top-4 flex justify-center sm:-top-6">
       <a
